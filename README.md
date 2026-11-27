@@ -1,4 +1,4 @@
-# Southern Ocean chlorophyll CNN
+# Southern Ocean chlorophyll U-Net
 
 This repository contains the model-training code and figure-generation notebooks accompanying the manuscript “Satellite-driven explainable deep learning to investigate physical controls on Southern Ocean phytoplankton,” submitted to the *Journal of Machine Learning and Computation*. The notebooks in `Figures/` are used to plot the manuscript figures.
 
