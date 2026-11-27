@@ -1,0 +1,45 @@
+params:
+  model: UNet
+  #rateDropout: 0.5   ### 0.2 for CNN and UNet 0.5
+  val_split: 0.2
+  lr: 0.001
+  batch_size: 8 ##4/8
+  n_epochs: 300
+  random_state: stratify  # can be 42 or None
+  #quantile: 0.95
+  loss_type: mae # mse/asym/mae(l1) Loss/ quantile.....................# new line added for asym
+
+data:
+  input: obs
+  output: globcolour_cmems  # or obs_globcolour, depending on use case
+  sensor: GSM               # VIR, MER, MOD, OLA, SWF
+  d1_train: 2003-01
+  d2_train: 2010-12
+  d1_pred: 2003-01
+  d2_pred: 2017-12
+  d1_test: 2011-01
+  d2_test: 2017-12
+  plot_date: 2017-01
+  lat_min: -85
+  lat_max: -30
+  lon_min: -180
+  lon_max: 180
+  #var_input: ['sst', 'mlotst', 'wind_speed', 'par', 'sla']  # Match variable names in .nc files
+  var_input: ['sst', 'wind_speed', 'par', 'sla']
+
+out:
+  training: True
+  prediction: True
+  metric: True
+  plot: True
+  permutation : True
+
+path:
+  new_path: True #Create a new path, or use an existing one "log" to fetch the models etc
+  # log : outputs/2026-03-27/
+  #log : outputs//2025-12-21/11-59-56/
+  #log: ${hydra:run.dir}
+  data_input: "/A04/so_data/Trend_paper/CNN_training/obs/"
+  data_output: "/A04/so_data/Trend_paper/CNN_training/obs/"
+  
+  
